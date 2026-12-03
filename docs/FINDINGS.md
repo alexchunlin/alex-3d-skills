@@ -2185,3 +2185,7 @@ tools").
 - Every PA ID in this section exists in PALOG, except PA-A0-T1, PA-A0-T2 and PA-A0-T3, which were added after the loop from the transcripts. Each status was checked against `2e6717d`: `cadcheck.py` line refs,
   SKILL.md, checklist.md, rubric.md, the workflow template, the feature docs, and PR #6 and #7 bodies.
 - `tools/verify_all.sh` was not run: this change is docs only.
+
+### PA-SCAN-1 · Bring the physical chair into CAD from a phone orbit
+
+The rear-chair capture registered 108 of 108 frames sampled at 4 fps, with 33,352 sparse points and 0.68 px mean reprojection error. The CAD tools could consume points, but there was no skill to generate them or the accompanying appearance model. Training Brush for 3,500 steps produced 372,880 Gaussians before cropping. After registering the cloud from a 134 mm slot pitch, a separate 220 mm plate width measured 220.9 mm. That check applies at the plate in the captured pose. The reusable workflow is in [video-to-splat](../skills/video-to-splat/SKILL.md).

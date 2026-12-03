@@ -201,7 +201,7 @@ SELF = "verify_select.sh"
 
 
 ALLIDS = set(IDS)
-CORE = ALLIDS - {"6", "7", "4m-slice", "design_principles.sh", "verify_select.sh", "cad_loop_recurrence.sh"}
+CORE = ALLIDS - {"6", "7", "4m-slice", "design_principles.sh", "verify_select.sh", "cad_loop_recurrence.sh", "video_to_splat.sh"}
 BENCH = {"bench.sh", "4k", "4m", "4n"}   # bench reads 4k's, 4m's and 4n's reports
 PCO = {"printcheck_overhangs.sh"}        # watches printcheck.py and the v2a7 STLs, reads 4m's model
 STL = {"stl_read.sh"}                    # watches printcheck.py (read_stl), the prior_art readers and the v2a7 STLs
@@ -210,6 +210,7 @@ CASES = [   # the selector test always runs under --changed (review); it is adde
     ("docs only", ["docs/STATUS.md", "README.md", "skills/print-cad-blender/reference/api.md", "skills/cad-design-review/SKILL.md",
                    "tools/verify.d/README", "tools/bench/README.md", "docs/tasks/x.md"], set()),
     ("printcheck.py (3's output feeds 3b, 3c)", [S + "printcheck.py"], {"1", "3", "3b", "3c", "blend_bracket.sh"} | BENCH | PCO | STL),
+    ("video scan helper", ["skills/video-to-splat/scripts/crop_views.py"], {"video_to_splat.sh"}),
     ("a cadlib file", [S + "cadlib/geom.py"], CORE),
     ("cadcheck.py", [S + "cadcheck.py"], CORE),
     ("the cad wrapper", [S + "cad"], CORE | {"4m-slice"}),

@@ -46,15 +46,18 @@ part drooped when printed), its layer map at z 2 mm, one of feeder_cover's two e
 
 ## Install
 
-You need Blender 5.1+, python3 and [Claude Code](https://claude.com/claude-code). No pip packages. Only tested on macOS.
+For the CAD skills, you need Blender 5.1+, python3 and [Claude Code](https://claude.com/claude-code). No pip packages. Only tested on macOS.
 
 ```sh
 git clone https://github.com/alexchunlin/alex-3d-skills.git && cd alex-3d-skills
 mkdir -p ~/.claude/skills
 ln -s "$PWD/skills/print-cad-blender" ~/.claude/skills/print-cad-blender   # the designer skill
 ln -s "$PWD/skills/cad-design-review" ~/.claude/skills/cad-design-review   # the reviewer skill
+ln -s "$PWD/skills/video-to-splat" ~/.claude/skills/video-to-splat           # optional phone scanning skill
 export BLENDER=/path/to/Blender.app/Contents/MacOS/Blender   # only if Blender isn't in /Applications; put it in ~/.zshrc
 ```
+
+For a phone-video scan, use [video-to-splat](skills/video-to-splat/SKILL.md). It produces a coloured point cloud, a Gaussian splat and an optional orbitable HTML preview using local tools. The skill lists its own dependencies.
 
 ## Try it (under a minute)
 
