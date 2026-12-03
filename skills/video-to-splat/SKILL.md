@@ -32,10 +32,11 @@ python "$SKILL/scripts/crop_views.py" scan/dataset scan/points.ply boxes.json su
 
 The crop intersects the viewing cones at Gaussian or point centres and preserves the PLY fields. Inspect the retained count and orbit the result. Background inside all cones can survive, and a large Gaussian can extend beyond its centre. Keep the full exports for another crop.
 
-For a shareable single-file viewer, convert the **Gaussian** PLY with the optional PlayCanvas CLI (Node.js 22 or newer). Run the following in the directory with the input PLY. npm downloads the tool on first use. An installed `splat-transform` binary also works offline. [SplatTransform](https://github.com/playcanvas/splat-transform)
+For a shareable single-file viewer, convert the **Gaussian** PLY with the optional PlayCanvas CLI (Node.js 22 or newer). Choose a registered frame that shows the subject clearly. The settings helper uses its camera pose and the visible subject depth for the initial orbit view. Replace the example frame below with your chosen filename. npm downloads the tool on first use. An installed `splat-transform` binary also works offline. [SplatTransform](https://github.com/playcanvas/splat-transform)
 
 ```sh
-npx --yes --package=@playcanvas/splat-transform@3.12.0 splat-transform subject.ply orbit.html
+python "$SKILL/scripts/viewer_settings.py" scan/dataset subject.ply 000025.jpg viewer.json
+npx --yes --package=@playcanvas/splat-transform@3.12.0 splat-transform subject.ply --viewer-settings viewer.json orbit.html
 ```
 
 ## Using the scan around existing CAD

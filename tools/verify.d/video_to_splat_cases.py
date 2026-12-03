@@ -10,6 +10,7 @@ from plyfile import PlyData, PlyElement
 sys.path.insert(0, str(Path(sys.argv.pop(1)) / "skills/video-to-splat/scripts"))
 from crop_views import crop
 from video_to_splat import check_splat
+from viewer_settings import viewer_settings
 
 
 class SplatChecks(unittest.TestCase):
@@ -33,6 +34,10 @@ class SplatChecks(unittest.TestCase):
             crop(root, splat, boxes, cropped)
             self.assertEqual(check_splat(cropped), 1)
             np.testing.assert_array_equal(PlyData.read(cropped)["vertex"].data, data[:1])
+            camera = viewer_settings(root, cropped, "b.jpg")["camera"]
+            np.testing.assert_allclose(camera["position"], [-1, 0, 0])
+            np.testing.assert_allclose(camera["target"], [-1, 0, 5])
+            self.assertAlmostEqual(camera["fov"], 90)
             with self.assertRaises(FileExistsError):
                 crop(root, splat, boxes, cropped)
             with self.assertRaisesRegex(ValueError, "No centres"):
